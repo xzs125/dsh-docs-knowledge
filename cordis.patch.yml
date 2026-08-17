@@ -1,0 +1,4 @@
+# Mount the DSH docs knowledge plugin into a profile.
+- insert:
+    - id: docs-knowledge
+      name: dsh-docs-knowledge

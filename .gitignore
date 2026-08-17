@@ -1,0 +1,7 @@
+node_modules/
+lib/
+*.tgz
+*.log
+*.bak-*
+.env
+.DS_Store
