@@ -6,29 +6,31 @@ This knowledge base is curated from the official DeepSeek Harness documentation 
 
 - Repository: https://github.com/deepseek-ai/deepseek-harness
 - Branch: `master`
-- Head: `99f6f02fecdb7dff40c3fbc9470f5907c29f74ca`
-- Snapshot date: 2026-08-17
-- Release: [`dsh-v0.1.0-rc.7`](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.1.0-rc.7)
+- Head: `141eb6fef83422698aef7a981029e843e8161534`
+- Snapshot date: 2026-08-19
+- Release: [`dsh-v0.1.0-rc.8`](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.1.0-rc.8)
 
 ## Captured changes
 
-The `upstream-rc7` entry in `src/knowledge.ts` records the user-facing changes that matter when developing or operating DSH plugins:
+The `upstream-rc8` entry in `src/knowledge.ts` records the user-facing changes that matter when developing or operating DSH plugins:
 
-- Durable image attachments across MCP and ACP, including `saveImages()` batch admission and closed error codes.
-- Replay state alignment and provider-neutral degradation for max-token truncation or incompatible metadata.
-- Plugin-owned settings cards and the new settings-card cookbook.
-- The built-in `Code mode` preset is now named `PTC mode`.
-- DeepSeek models expose `low` reasoning effort; the default remains `high`.
-- Persistent Bash controlled-prompt readiness and Python SDK model-visible snapshots.
+- Experimental Agent Teams coordination domain (`ctx.agentTeams` + `tool-agent-team` 10 tools, disabled by default) with a durable roster, peer mailbox, and shared task DAG in the Lead Session log.
+- SQLite persistence v2 (schema 17) physical chunk-row compression; the storage format is incompatible with the previous schema.
+- Multimodal expansion: configurable native image requests for DeepSeek adapters, image input for `/goal` and `/plan`, and file/session references in the `@` menu via the new `ctx.fileReferences` seam.
+- Claude Code and Codex subagents installable on demand as Profile Bundles; Codex non-interactive permission modes and named instances.
+- Persistent PowerShell sessions on Windows PTY (`tool-pwsh-persistent`).
+- `assistant/message` `interrupted` marker for cancelled-stream prefix finalize.
+- pi-ai OpenAI-compatible gateway `compat` configuration.
+- Web UI and tooling improvements (`~` home abbreviation, auto-open browser, concurrent `web_search`, brand guidelines).
 
 Primary upstream references:
 
-- https://github.com/deepseek-ai/deepseek-harness/pull/2252
-- https://github.com/deepseek-ai/deepseek-harness/pull/2404
-- https://github.com/deepseek-ai/deepseek-harness/pull/2462
-- https://github.com/deepseek-ai/deepseek-harness/pull/2559
-- https://github.com/deepseek-ai/deepseek-harness/pull/2586
-- https://github.com/deepseek-ai/deepseek-harness/pull/2596
+- https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.1.0-rc.8
+- https://github.com/deepseek-ai/deepseek-harness/pull/2783
+- https://github.com/deepseek-ai/deepseek-harness/pull/2306
+- https://github.com/deepseek-ai/deepseek-harness/pull/2300
+- https://github.com/deepseek-ai/deepseek-harness/pull/2410
+- https://github.com/deepseek-ai/deepseek-harness/pull/2554
 
 ## Refresh procedure
 
