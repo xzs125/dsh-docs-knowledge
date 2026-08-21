@@ -12,13 +12,14 @@ DeepSeek Harness 官方文档知识库插件：把 [deepseek-ai/deepseek-harness
 
 ## 知识库内容
 
-覆盖 DSH 官方 docs/ 全部文档的中文总结（**29 个条目，2026-08-19 基于官方 master `141eb6f` 同步**）：
+覆盖 DSH 官方 docs/ 全部文档的中文总结（**30 个条目，2026-08-21 基于官方 master `b150a55` 同步**）：
 
 - 根文档 18 篇（architecture、cordis-primer、rescope、**capability-seams**、tool-execution-pipeline、agent-lifecycle、defensive-patterns、glossary、web-styling、graph-atlas、**module-graph**、api-gateway、event-producer-consumer、**persistence-catalog**、testing、development、config-catalog、tool-catalog）
 - 子目录 7 组（cordis-api 核心 API、cordis-tutorial 七章路线、cookbook 扩展烹饪书、**i18n 双语机制**、subsystems 47 子系统索引（含 **agent-team** Agent Teams 页）、user 用户指南与第一个插件、postmortem 四篇事故复盘）
 - **agent-team**：rc.8 新增的 Agent Teams 实验协调域（隐式 Lead、命名持久成员、持久邮箱、共享任务板，默认禁用）
 - **upstream-rc7**：官方 master 在 `dsh@0.1.0-rc.7` 前后的关键变更（图片附件、replay、设置、持久 Bash、SDK 模型可见面）
 - **upstream-rc8**：官方 master 在 `dsh@0.1.0-rc.8` 的关键变更（Agent Teams、SQLite v2、多模态、可安装子代理、持久 PowerShell、文件/会话引用、pi-ai compat）
+- **upstream-0.1.1**：官方 master 在 `dsh@0.1.1-rc.2`（含 rc.1）的关键变更（授权/凭据记录、统一图片管线、Files API 图片上传、会话投影 host/client 分离、沙箱 PID namespace、Web 多行提问等）
 - **issues-solutions**：官方 Discussions 问题与解决办法索引（265 条记录，见 `docs/issues-solutions.md`）
 
 知识库源文件：`src/knowledge.ts`（由 docs 总结生成）。重建方式：`npx -y -p typescript tsc -p tsconfig.build.json`。
@@ -52,7 +53,7 @@ pnpm run build   # tsc 构建 lib/
 
 官方仓库 [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) 禁止创建 issue（`Issue creation is restricted`），用户问题反馈集中在 **Discussions**（共 2095 条：General 980 / Q&A 244 / Ideas 440 / Show Your Plugins 428 等）。
 
-`docs/issues-solutions.md` 收录 **265 条**「有明确问题描述 + 可操作解决办法」的记录（2026-08-15 抓取）。官方 master 的同步基线、变更摘要与证据链接见 [`UPSTREAM.md`](UPSTREAM.md) 和 `upstream-rc8`/`upstream-rc7` 条目，覆盖：
+`docs/issues-solutions.md` 收录 **265 条**「有明确问题描述 + 可操作解决办法」的记录（2026-08-15 抓取）。官方 master 的同步基线、变更摘要与证据链接见 [`UPSTREAM.md`](UPSTREAM.md) 和 `upstream-0.1.1`/`upstream-rc8`/`upstream-rc7` 条目，覆盖：
 
 - 工具崩溃族（`@deepseek-ai/dsh-tools` 双副本 Symbol 分裂 → prepare undefined，约 15 条）
 - 会话日志损坏与恢复（约 12 条）
