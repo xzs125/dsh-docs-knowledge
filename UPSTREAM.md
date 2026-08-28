@@ -6,30 +6,31 @@ This knowledge base is curated from the official DeepSeek Harness documentation 
 
 - Repository: https://github.com/deepseek-ai/deepseek-harness
 - Branch: `master`
-- Head: `b150a551b8d465e31e418e1b2eaf5e79bbb7d28e`
-- Snapshot date: 2026-08-21
-- Release: [`dsh-v0.1.1-rc.2`](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.1.1-rc.2) (also covers `dsh-v0.1.1-rc.1`, baseline `528c682e06`)
+- Head: `cd5ef8148158c3a752a658978873241fdf8e2bbc`
+- Snapshot date: 2026-08-28
+- Release: [`dsh-v0.1.2-alpha.1`](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.1.2-alpha.1)
 
 ## Captured changes
 
-The `upstream-0.1.1` entry in `src/knowledge.ts` records the user-facing changes that matter when developing or operating DSH plugins:
+The `upstream-0.1.2` entry in `src/knowledge.ts` records the user-facing changes that matter when developing or operating DSH plugins:
 
-- New authorization seam (`ctx.authorization`, `packages/credentials/authorization`): credential-obtaining flow registry with one attempt per key; `authorization/settled` event; `llm-pi-ai` can sign in to a provider instead of withholding it.
-- Credentials gain a durable `CredentialKey` record space (`readRecord` / `modifyRecord` / `deleteRecord` / `listRecords`), and `credentials/updated` is split into `credentials/reference-updated` and `credentials/record-updated`.
-- Unified image pipeline: provider-independent normalized attachment storage (`ImageAttachmentRef.originalDimensions`, `readImageRequest`), canonical image admission budgets, and DeepSeek adapter prioritization of Files API uploads with reuse, inline fallback, and model-driven resize/format conversion.
-- DeepSeek vision model catalog adds `DeepSeek-V4-Flash-Vision-Exp`; new `llm-deepseek` request-image/Files budget config and `llm-pi-ai` request-image budget config.
-- Session projection separates host fold state from client-visible views (`SessionProjectionStateMap` + `wire` blocks, `stateOf`, unified checkpointing).
-- Sandbox hardening: Bubblewrap private PID namespace isolation and a `/proc/<pid>/root` escape fix.
-- Web/UX: multiline `ask_user_question` answers, responsive wide Markdown tables, 99.x% cache-hit precision, subagent header switcher, composer `@` reference editing fixes, feedback note popover.
-- Docs/CI: docs site serves raw Markdown with an `llms.txt` index, `webserver/index-inject` event, client build artifact binding/validation, i18n link localization.
+- API layer refactor: the legacy `APIProxy` interface is migrated and removed; everything now goes through the `@Remote` gateway. `packages/host/apiproxy` is deleted; the API layer is split into `api/session-controller` (`ctx.sessionController`, owns `agentFor()` cold-resume), `api/settings-controller` (`ctx.settingsController`), `api/workspace-controller` (`ctx.workspaceController`), plus `credentialsController` / `directoryPickerController` / `sessionFileReferences` / `sessionSkillCatalog`. The Connection owns transport, RPC ids, cancellation and exact Fetch routes; unclaimed endpoints return 404. New `api-session/*` events.
+- PTC mode: Code Mode is uniformly renamed PTC mode (`mode: code` → `mode: ptc`, source `code-mode.ts` → `ptc.ts`); `run_code` remains the registry's reserved transport and the only wire contribution under `ptc`; SDK features are callable only through `run_code`, no longer exposed as ordinary tools; existing session records remain readable.
+- Subagent model selection: Host-owned `subagent-model-selection` setting (`enabled` + `allowedModels` exact `{provider, model}` allowlist, default off); new `list_subagent_models` tool; `subagent/model-selection-policy` durable snapshot per top-level Session inherited by children; the delegation executor rejects selections outside the Session list; `subagent_fork` stays fixed-route.
+- DeepSeek official adapter wire extensions: new `deepseek-llm-api-extensions` (`ctx.deepseekLlmApiExtensions` registry), `plugin-package-inventory-deepseek` (`dsh_plugin_packages`, enabled plugin package names/versions in requests, can be disabled) and `session-log-deepseek` (`dsh_session_log`, optional session-log incremental upload, default off); DSH-specific request headers (`user-agent`, `x-deepseek-harness-user-id/session-id/compact`).
+- Webhook subsystem: new `packages/webhook` (`ctx.webhookRuntime`, fire-and-forget conversion of verified external deliveries into optional root Sessions) and `webhook-github`; the `github-review` guide creates read-only review Sessions from signed GitHub PR events.
+- Session view engineering split: three new subsystem pages `conversation` / `slots` / `web-client` (plus `todo` / `webhook`; 47 → 52 pages); `ui-conversation` assembly layer with Event/View Definitions; Slots is the typed React composition system (`ctx.slots.register`).
+- Python SDK: new Windows x64 distribution; unified `dsh --profile sdk-minimal` startup (sdk-app/sdk-minimal bundles).
+- Web/network: public WebFetch is enabled by default (built-in SSRF protection, public requests no longer require per-request approval); one-time token authentication when the Web UI is accessed over the network; periodic WebSocket heartbeats; conversation-stream folding, exact token usage, compact turn navigation, font sizing; provider sign-in controls in Model settings.
+- Other: persistent Bash/PowerShell fixes, Windows directory-picker encoding fix, `str_replace_editor` null placeholders for unused parameters, Agent Preset startup-loss fix, headless stderr progress / stdout final result, pi-ai model updates with vLLM thinking budget, session storage size reduction, unified `dsh` Profile startup (Python SDK, ACP), SAFETY note (no security audit yet).
 
 Primary upstream references:
 
-- https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.1.1-rc.2
-- https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.1.1-rc.1
-- https://github.com/deepseek-ai/deepseek-harness/blob/b150a551b8d465e31e418e1b2eaf5e79bbb7d28e/.agents/notes/implemented/architecture/2026-08-13-credential-records-and-authorization-flows.md
-- https://github.com/deepseek-ai/deepseek-harness/blob/b150a551b8d465e31e418e1b2eaf5e79bbb7d28e/.agents/notes/implemented/feature/2026-08-20-unified-image-request-pipeline.md
-- https://github.com/deepseek-ai/deepseek-harness/blob/b150a551b8d465e31e418e1b2eaf5e79bbb7d28e/.agents/notes/implemented/architecture/2026-08-19-session-projection-state-and-client-views.md
+- https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.1.2-alpha.1
+- https://github.com/deepseek-ai/deepseek-harness/blob/cd5ef8148158c3a752a658978873241fdf8e2bbc/docs/api-gateway.md
+- https://github.com/deepseek-ai/deepseek-harness/blob/cd5ef8148158c3a752a658978873241fdf8e2bbc/.agents/notes/implemented/feature/2026-08-24-user-authorized-subagent-model-routes.md
+- https://github.com/deepseek-ai/deepseek-harness/blob/cd5ef8148158c3a752a658978873241fdf8e2bbc/.agents/notes/implemented/feature/2026-08-22-fire-and-forget-webhook-sessions.md
+- https://github.com/deepseek-ai/deepseek-harness/blob/cd5ef8148158c3a752a658978873241fdf8e2bbc/.agents/notes/implemented/architecture/2026-08-09-client-conversation-node-assembly.md
 
 ## Refresh procedure
 
