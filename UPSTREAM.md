@@ -6,13 +6,15 @@ This knowledge base is curated from the official DeepSeek Harness documentation 
 
 - Repository: https://github.com/deepseek-ai/deepseek-harness
 - Branch: `master`
-- Head: `cd5ef8148158c3a752a658978873241fdf8e2bbc`
-- Snapshot date: 2026-08-28
-- Release: [`dsh-v0.1.2-alpha.1`](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.1.2-alpha.1)
+- Head: `0a53fb55bea101816fa226bb964ae2bed71c343b`
+- Snapshot date: 2026-08-30
+- Release: [`dsh-v0.1.2-alpha.2`](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.1.2-alpha.2)
 
 ## Captured changes
 
-The `upstream-0.1.2` entry in `src/knowledge.ts` records the user-facing changes that matter when developing or operating DSH plugins:
+The `upstream-0.1.2` and `upstream-0.1.2-alpha.2` entries in `src/knowledge.ts` record the user-facing changes that matter when developing or operating DSH plugins:
+
+- alpha.2 delta (cd5ef81 → 0a53fb55, 2026-08-30): ctx.remote 统一失败词汇（单一 `RemoteError<Code>` + `<domain>/<reason>` 码 + `RemoteErrorDetailsMap` 合并扩展；Gateway 装配码原样上线；`ctx.remote.$host` 暴露 home/isLoopback）；设置页插件清单按 agent preset 分组（`pluginInventory/list` 的 `agentPresets` 块、General 默认 preset 下拉删除）；`SessionEvent` 信封保留 `ignorable?: true`（SQLite 物理格式 schema 20）；Web 连接恢复控制（Host Ping 默认 2s、指数退避 500ms→10s、`ctx.connection.state`/`reconnect()`、侧栏 ConnectionIndicator）；Turn 尾部 Usage/耗时统计 pill；新增零依赖 `util/deque` 环形数组线性化流队列 drain；修复 Windows 原子替换瞬时失败重试、`@` 菜单 stale-while-revalidate、drill 面包屑一致性与 POSIX absent-probe stat 消减等。
 
 - API layer refactor: the legacy `APIProxy` interface is migrated and removed; everything now goes through the `@Remote` gateway. `packages/host/apiproxy` is deleted; the API layer is split into `api/session-controller` (`ctx.sessionController`, owns `agentFor()` cold-resume), `api/settings-controller` (`ctx.settingsController`), `api/workspace-controller` (`ctx.workspaceController`), plus `credentialsController` / `directoryPickerController` / `sessionFileReferences` / `sessionSkillCatalog`. The Connection owns transport, RPC ids, cancellation and exact Fetch routes; unclaimed endpoints return 404. New `api-session/*` events.
 - PTC mode: Code Mode is uniformly renamed PTC mode (`mode: code` → `mode: ptc`, source `code-mode.ts` → `ptc.ts`); `run_code` remains the registry's reserved transport and the only wire contribution under `ptc`; SDK features are callable only through `run_code`, no longer exposed as ordinary tools; existing session records remain readable.
@@ -26,11 +28,11 @@ The `upstream-0.1.2` entry in `src/knowledge.ts` records the user-facing changes
 
 Primary upstream references:
 
-- https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.1.2-alpha.1
-- https://github.com/deepseek-ai/deepseek-harness/blob/cd5ef8148158c3a752a658978873241fdf8e2bbc/docs/api-gateway.md
-- https://github.com/deepseek-ai/deepseek-harness/blob/cd5ef8148158c3a752a658978873241fdf8e2bbc/.agents/notes/implemented/feature/2026-08-24-user-authorized-subagent-model-routes.md
-- https://github.com/deepseek-ai/deepseek-harness/blob/cd5ef8148158c3a752a658978873241fdf8e2bbc/.agents/notes/implemented/feature/2026-08-22-fire-and-forget-webhook-sessions.md
-- https://github.com/deepseek-ai/deepseek-harness/blob/cd5ef8148158c3a752a658978873241fdf8e2bbc/.agents/notes/implemented/architecture/2026-08-09-client-conversation-node-assembly.md
+- https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.1.2-alpha.2
+- https://github.com/deepseek-ai/deepseek-harness/blob/0a53fb55bea101816fa226bb964ae2bed71c343b/.agents/notes/implemented/architecture/2026-08-28-ctx-remote-failure-vocabulary.md
+- https://github.com/deepseek-ai/deepseek-harness/blob/0a53fb55bea101816fa226bb964ae2bed71c343b/.agents/notes/implemented/architecture/2026-08-29-plugin-inventory-agent-preset-scopes.md
+- https://github.com/deepseek-ai/deepseek-harness/blob/0a53fb55bea101816fa226bb964ae2bed71c343b/.agents/notes/implemented/architecture/2026-08-30-retain-ignorable-external-session-events.md
+- https://github.com/deepseek-ai/deepseek-harness/blob/0a53fb55bea101816fa226bb964ae2bed71c343b/.agents/notes/implemented/feature/2026-08-28-web-connection-recovery-control.md
 
 ## Refresh procedure
 
