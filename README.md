@@ -12,7 +12,7 @@ DeepSeek Harness 官方文档知识库插件：把 [deepseek-ai/deepseek-harness
 
 ## 知识库内容
 
-覆盖 DSH 官方 docs/ 全部文档的中文总结（**32 个条目，2026-08-30 基于官方 master `0a53fb55` 同步**）：
+覆盖 DSH 官方 docs/ 全部文档的中文总结（**33 个条目，2026-09-02 基于官方 master `4e84901e`（dsh-v0.1.2-alpha.4）同步**）：
 
 - 根文档 18 篇（architecture、cordis-primer、rescope、**capability-seams**、tool-execution-pipeline、agent-lifecycle、defensive-patterns、glossary、web-styling、graph-atlas、**module-graph**、api-gateway、event-producer-consumer、**persistence-catalog**、testing、development、config-catalog、tool-catalog）
 - 子目录 7 组（cordis-api 核心 API、cordis-tutorial 七章路线、cookbook 扩展烹饪书、**i18n 双语机制**、subsystems 52 子系统索引（含 **agent-team** Agent Teams 页、0.1.2 新增 conversation/slots/todo/web-client/webhook）、user 用户指南与第一个插件、postmortem 四篇事故复盘）
@@ -22,6 +22,7 @@ DeepSeek Harness 官方文档知识库插件：把 [deepseek-ai/deepseek-harness
 - **upstream-0.1.1**：官方 master 在 `dsh@0.1.1-rc.2`（含 rc.1）的关键变更（授权/凭据记录、统一图片管线、Files API 图片上传、会话投影 host/client 分离、沙箱 PID namespace、Web 多行提问等）
 - **upstream-0.1.2**：官方 master 在 `dsh@0.1.2-alpha.1` 的关键变更（APIProxy 移除与 @Remote 网关统一、Code Mode 更名 PTC mode、子代理模型选择、DeepSeek 官方适配器 wire 扩展、Webhook 子系统、会话视图工程拆分、Python SDK Windows x64、WebFetch 公网默认启用等）
 - **upstream-0.1.2-alpha.2**：官方 master 在 `dsh@0.1.2-alpha.2` 的关键变更（ctx.remote 统一失败词汇、插件清单按 agent preset 分组、SessionEvent ignorable 保留、Web 连接恢复控制、Turn 统计 pill、util/deque 线性 drain、Windows 原子替换重试等）
+- **upstream-0.1.2-alpha.4**：官方 master 在 `dsh@0.1.2-alpha.4`（含中间 alpha.3）的关键变更（**Session.events 移除**→snapshotEvents/seq/eventAt 读取 API、JSONL-only 会话持久化（SQLite 会话库 compatibility cut）、SessionSeq/SessionLogOffset 品牌、PTC 无通用 workflow 工具、base Web 抓取默认开启、回合产出文件行、设置页插件卡 keyed slot 等）
 - **issues-solutions**：官方 Discussions 问题与解决办法索引（265 条记录，见 `docs/issues-solutions.md`）
 
 知识库源文件：`src/knowledge.ts`（由 docs 总结生成）。重建方式：`npx -y -p typescript tsc -p tsconfig.build.json`。
@@ -55,7 +56,7 @@ pnpm run build   # tsc 构建 lib/
 
 官方仓库 [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) 禁止创建 issue（`Issue creation is restricted`），用户问题反馈集中在 **Discussions**（共 2095 条：General 980 / Q&A 244 / Ideas 440 / Show Your Plugins 428 等）。
 
-`docs/issues-solutions.md` 收录 **265 条**「有明确问题描述 + 可操作解决办法」的记录（2026-08-15 抓取）。官方 master 的同步基线、变更摘要与证据链接见 [`UPSTREAM.md`](UPSTREAM.md) 和 `upstream-0.1.2-alpha.2`/`upstream-0.1.1`/`upstream-rc8`/`upstream-rc7` 条目，覆盖：
+`docs/issues-solutions.md` 收录 **265 条**「有明确问题描述 + 可操作解决办法」的记录（2026-08-15 抓取）。官方 master 的同步基线、变更摘要与证据链接见 [`UPSTREAM.md`](UPSTREAM.md) 和 `upstream-0.1.2-alpha.4`/`upstream-0.1.2-alpha.2`/`upstream-0.1.1`/`upstream-rc8`/`upstream-rc7` 条目，覆盖：
 
 - 工具崩溃族（`@deepseek-ai/dsh-tools` 双副本 Symbol 分裂 → prepare undefined，约 15 条）
 - 会话日志损坏与恢复（约 12 条）

@@ -6,13 +6,15 @@ This knowledge base is curated from the official DeepSeek Harness documentation 
 
 - Repository: https://github.com/deepseek-ai/deepseek-harness
 - Branch: `master`
-- Head: `0a53fb55bea101816fa226bb964ae2bed71c343b`
-- Snapshot date: 2026-08-30
-- Release: [`dsh-v0.1.2-alpha.2`](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.1.2-alpha.2)
+- Head: `4e84901e6471b79ec0338099867ebb4606d12bb5`
+- Snapshot date: 2026-09-02
+- Release: [`dsh-v0.1.2-alpha.4`](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.1.2-alpha.4)
 
 ## Captured changes
 
-The `upstream-0.1.2` and `upstream-0.1.2-alpha.2` entries in `src/knowledge.ts` record the user-facing changes that matter when developing or operating DSH plugins:
+The `upstream-0.1.2`, `upstream-0.1.2-alpha.2` and `upstream-0.1.2-alpha.4` entries in `src/knowledge.ts` record the user-facing changes that matter when developing or operating DSH plugins:
+
+- alpha.3/alpha.4 delta (0a53fb55 → 4e84901e, 2026-09-02): **breaking** — `Session.events` accessor removed, replaced by intent-specific reads `seq` / `eventAt(seq)` / `snapshotEvents(fromSeq, toSeqExclusive)` / `ownEvents()` / `isOwnSeq(seq)` (plugins must migrate; router-standard / better-sidebar / turn-rewind were fixed in the 2026-09-02 ecosystem upgrade); Session event identity vs log offset are now branded (`SessionSeq` / `SessionLogOffset`, `SessionHeader.seedLength` → `isSeeded` + `inheritedEventCount`, v0 JSONL byte-compatible); **JSONL-only first-party Session persistence** — `dsh-session-persistence-sqlite` removed, SQLite session DBs are a compatibility cut (export with an older build first); the shipped `ptc` preset no longer provides a generic `workflow` tool (generated SDK exposes only `run_code` + `ralph`); shared-base Web fetch is enabled by default (`fetch: true`, headless/SDK/ACP/base-only profiles inherit `web_search` + `web_fetch`, public http/https only); new produced-files row (`@deepseek-ai/dsh-client-ui-deliverables` on the `conversation.chat.turnTail` hole); settings plugin cards moved to the `settings.plugin.item` keyed slot; Web UI polish (superellipse corners, elevation stroke shadows, viewport-activated syntax highlighting).
 
 - alpha.2 delta (cd5ef81 → 0a53fb55, 2026-08-30): ctx.remote 统一失败词汇（单一 `RemoteError<Code>` + `<domain>/<reason>` 码 + `RemoteErrorDetailsMap` 合并扩展；Gateway 装配码原样上线；`ctx.remote.$host` 暴露 home/isLoopback）；设置页插件清单按 agent preset 分组（`pluginInventory/list` 的 `agentPresets` 块、General 默认 preset 下拉删除）；`SessionEvent` 信封保留 `ignorable?: true`（SQLite 物理格式 schema 20）；Web 连接恢复控制（Host Ping 默认 2s、指数退避 500ms→10s、`ctx.connection.state`/`reconnect()`、侧栏 ConnectionIndicator）；Turn 尾部 Usage/耗时统计 pill；新增零依赖 `util/deque` 环形数组线性化流队列 drain；修复 Windows 原子替换瞬时失败重试、`@` 菜单 stale-while-revalidate、drill 面包屑一致性与 POSIX absent-probe stat 消减等。
 
@@ -28,6 +30,14 @@ The `upstream-0.1.2` and `upstream-0.1.2-alpha.2` entries in `src/knowledge.ts` 
 
 Primary upstream references:
 
+- https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.1.2-alpha.4
+- https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.1.2-alpha.3
+- https://github.com/deepseek-ai/deepseek-harness/blob/4e84901e6471b79ec0338099867ebb4606d12bb5/.agents/notes/implemented/simplification/2026-08-30-jsonl-only-session-persistence.md
+- https://github.com/deepseek-ai/deepseek-harness/blob/4e84901e6471b79ec0338099867ebb4606d12bb5/.agents/notes/implemented/architecture/2026-08-31-session-sequence-and-log-offset-brands.md
+- https://github.com/deepseek-ai/deepseek-harness/blob/4e84901e6471b79ec0338099867ebb4606d12bb5/.agents/notes/implemented/architecture/2026-08-21-session-log-read-intent.md
+- https://github.com/deepseek-ai/deepseek-harness/blob/4e84901e6471b79ec0338099867ebb4606d12bb5/.agents/notes/implemented/simplification/2026-09-01-ptc-omits-workflow-tool.md
+- https://github.com/deepseek-ai/deepseek-harness/blob/4e84901e6471b79ec0338099867ebb4606d12bb5/.agents/notes/implemented/feature/2026-09-01-shared-base-web-fetch-default.md
+- https://github.com/deepseek-ai/deepseek-harness/blob/4e84901e6471b79ec0338099867ebb4606d12bb5/.agents/notes/implemented/feature/2026-07-31-web-workspace-file-links.md
 - https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.1.2-alpha.2
 - https://github.com/deepseek-ai/deepseek-harness/blob/0a53fb55bea101816fa226bb964ae2bed71c343b/.agents/notes/implemented/architecture/2026-08-28-ctx-remote-failure-vocabulary.md
 - https://github.com/deepseek-ai/deepseek-harness/blob/0a53fb55bea101816fa226bb964ae2bed71c343b/.agents/notes/implemented/architecture/2026-08-29-plugin-inventory-agent-preset-scopes.md
